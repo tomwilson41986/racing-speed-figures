@@ -1,0 +1,917 @@
+France Speed Figures — Calculation Logic QA
+Date: 2026-12-07   Run source: workflow
+Generated: 2026-12-07T21:16:10Z
+================================================================================
+
+FORMULA REFERENCE
+----------------------------------------
+  BASE_RATING          = 100
+  BASE_WEIGHT_LBS      = 126
+  SECONDS_PER_LENGTH   = 0.2
+  BL_ATTENUATION_THRESH= 20.0
+  BL_ATTENUATION_FACTOR= 0.5
+
+  corrected_time       = finishingTime - (going_allowance * distance)
+  deviation_seconds    = corrected_time - standard_time
+  deviation_lengths    = deviation_seconds / SECONDS_PER_LENGTH
+  deviation_lbs        = deviation_lengths * lpl
+  raw_figure (winner)  = BASE_RATING - deviation_lbs
+  raw_figure (others)  = winner_figure - lbs_behind
+  figure_after_weight  = raw_figure + (weightCarried - BASE_WEIGHT_LBS)
+  figure_after_wfa     = figure_after_weight + wfa_adj
+  figure_calibrated    = figure_after_wfa * scale + shift
+  figure_final         = figure_calibrated
+
+================================================================================
+RACE: VIL Race 1  (id=2026-12-07_VIL_1)
+  Distance: 2400m  Going: PSF STANDARD  Surface: All Weather  Class: 5
+  standard_time=154.5917s  going_allowance=0.000701 s/m  lpl=1.8529 lbs/L
+------------------------------------------------------------
+  WINNER: JOYPHORIA
+    finishingTime        = 153.3200s
+    corrected_time       = 153.3200 - (0.0007 * 2400) = 151.6365
+    deviation_seconds    = 151.6365 - 154.5917 = -2.9553
+    deviation_lengths    = -2.9553 / 0.2 = -14.7763
+    deviation_lbs        = -14.7763 * 1.8529 = -27.3789
+    raw_figure           = 100 - -27.3789 = 107.9947
+    weight_adj           = 5.1749
+    figure_after_weight  = 113.1695
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 113.2741
+    figure_calibrated    = 72.6467
+    figure_final         = 72.6467
+
+     2. NOUS TROIS
+    beaten_lengths       = 0.2500L
+    lbs_behind           = 0.2500 * 1.8529 = 0.4632
+    raw_figure           = 107.9947 - 0.4632 = 107.5314
+    weight_adj           = -2.5413
+    figure_after_weight  = 104.9901
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 105.0947
+    figure_calibrated    = 67.1338
+    figure_final         = 67.1338
+
+     3. I AM MAELIA
+    beaten_lengths       = 2.0000L
+    lbs_behind           = 2.0000 * 1.8529 = 3.7058
+    raw_figure           = 107.9947 - 3.7058 = 104.2889
+    weight_adj           = 13.9934
+    figure_after_weight  = 118.2822
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 118.3867
+    figure_calibrated    = 76.0927
+    figure_final         = 76.0927
+
+     4. GHENGIS KHAN
+    beaten_lengths       = 2.2500L
+    lbs_behind           = 2.2500 * 1.8529 = 4.1690
+    raw_figure           = 107.9947 - 4.1690 = 103.8256
+    weight_adj           = -2.5413
+    figure_after_weight  = 101.2844
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 101.3889
+    figure_calibrated    = 64.6361
+    figure_final         = 64.6361
+
+     5. TEMADIVA
+    beaten_lengths       = 5.2500L
+    lbs_behind           = 5.2500 * 1.8529 = 9.7277
+    raw_figure           = 107.9947 - 9.7277 = 98.2670
+    weight_adj           = -10.2575
+    figure_after_weight  = 88.0095
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 88.1140
+    figure_calibrated    = 55.6888
+    figure_final         = 55.6888
+
+     6. FANTASTIC FIGHTER
+    beaten_lengths       = 5.4000L
+    lbs_behind           = 5.4000 * 1.8529 = 10.0056
+    raw_figure           = 107.9947 - 10.0056 = 97.9890
+    weight_adj           = 4.0726
+    figure_after_weight  = 102.0616
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 102.1661
+    figure_calibrated    = 65.1600
+    figure_final         = 65.1600
+
+     7. EMAAR
+    beaten_lengths       = 6.4000L
+    lbs_behind           = 6.4000 * 1.8529 = 11.8585
+    raw_figure           = 107.9947 - 11.8585 = 96.1361
+    weight_adj           = -2.5413
+    figure_after_weight  = 93.5949
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 93.6994
+    figure_calibrated    = 59.4534
+    figure_final         = 59.4534
+
+     8. MARIZONA
+    beaten_lengths       = 11.4000L
+    lbs_behind           = 11.4000 * 1.8529 = 21.1230
+    raw_figure           = 107.9947 - 21.1230 = 86.8717
+    weight_adj           = -6.9505
+    figure_after_weight  = 79.9211
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 80.0257
+    figure_calibrated    = 50.2373
+    figure_final         = 50.2373
+
+     9. CHARLES KEN
+    beaten_lengths       = 13.9000L
+    lbs_behind           = 13.9000 * 1.8529 = 25.7552
+    raw_figure           = 107.9947 - 25.7552 = 82.2394
+    weight_adj           = -10.2575
+    figure_after_weight  = 71.9820
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 72.0865
+    figure_calibrated    = 44.8863
+    figure_final         = 44.8863
+
+    10. MARANELLO
+    beaten_lengths       = 14.0500L
+    lbs_behind           = 14.0500 * 1.8529 = 26.0332
+    raw_figure           = 107.9947 - 26.0332 = 81.9615
+    weight_adj           = -4.7459
+    figure_after_weight  = 77.2156
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 77.3201
+    figure_calibrated    = 48.4138
+    figure_final         = 48.4138
+
+    11. PEGASUS D'AZUR
+    beaten_lengths       = 17.0500L
+    lbs_behind           = 17.0500 * 1.8529 = 31.5918
+    raw_figure           = 107.9947 - 31.5918 = 76.4028
+    weight_adj           = 6.2772
+    figure_after_weight  = 82.6800
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 82.7845
+    figure_calibrated    = 52.0968
+    figure_final         = 52.0968
+
+    12. MON COEUR ALLEMAND
+    beaten_lengths       = 30.0500L
+    bl_attenuated        = 24.4605L  (threshold exceeded)
+    lbs_behind           = 24.4605 * 1.8529 = 45.3228
+    raw_figure           = 107.9947 - 45.3228 = 62.6719
+    weight_adj           = -3.6436
+    figure_after_weight  = 59.0283
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 59.1328
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+    13. KAILALI
+    beaten_lengths       = 50.0500L
+    bl_attenuated        = 34.4605L  (threshold exceeded)
+    lbs_behind           = 34.4605 * 1.8529 = 63.8517
+    raw_figure           = 107.9947 - 63.8517 = 44.1429
+    weight_adj           = -4.7459
+    figure_after_weight  = 39.3970
+    wfa_adj              = 0.1045
+    figure_after_wfa     = 39.5015
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+
+================================================================================
+RACE: VIL Race 2  (id=2026-12-07_VIL_2)
+  Distance: 2400m  Going: PSF STANDARD  Surface: All Weather  Class: 5
+  standard_time=154.5917s  going_allowance=0.000701 s/m  lpl=1.8577 lbs/L
+------------------------------------------------------------
+  WINNER: ROULETTE
+    finishingTime        = 152.9200s
+    corrected_time       = 152.9200 - (0.0007 * 2400) = 151.2365
+    deviation_seconds    = 151.2365 - 154.5917 = -3.3553
+    deviation_lengths    = -3.3553 / 0.2 = -16.7763
+    deviation_lbs        = -16.7763 * 1.8577 = -31.1660
+    raw_figure           = 100 - -31.1660 = 109.1005
+    weight_adj           = 0.7656
+    figure_after_weight  = 109.8661
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 109.8661
+    figure_calibrated    = 70.3498
+    figure_final         = 70.3498
+
+     2. ONKEL VOLLI
+    beaten_lengths       = 0.7500L
+    lbs_behind           = 0.7500 * 1.8577 = 1.3933
+    raw_figure           = 109.1005 - 1.3933 = 107.7072
+    weight_adj           = 5.1749
+    figure_after_weight  = 112.8821
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 112.8821
+    figure_calibrated    = 72.3825
+    figure_final         = 72.3825
+
+     3. SONNAZ
+    beaten_lengths       = 1.0000L
+    lbs_behind           = 1.0000 * 1.8577 = 1.8577
+    raw_figure           = 109.1005 - 1.8577 = 107.2427
+    weight_adj           = -3.6436
+    figure_after_weight  = 103.5992
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 103.5992
+    figure_calibrated    = 66.1258
+    figure_final         = 66.1258
+
+     4. MACHETE
+    beaten_lengths       = 1.5000L
+    lbs_behind           = 1.5000 * 1.8577 = 2.7866
+    raw_figure           = 109.1005 - 2.7866 = 106.3139
+    weight_adj           = 0.7656
+    figure_after_weight  = 107.0795
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 107.0795
+    figure_calibrated    = 68.4716
+    figure_final         = 68.4716
+
+     5. PINK MONDAY
+    beaten_lengths       = 1.7500L
+    lbs_behind           = 1.7500 * 1.8577 = 3.2510
+    raw_figure           = 109.1005 - 3.2510 = 105.8494
+    weight_adj           = 4.0726
+    figure_after_weight  = 109.9220
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 109.9220
+    figure_calibrated    = 70.3874
+    figure_final         = 70.3874
+
+     6. ZILYA
+    beaten_lengths       = 1.9000L
+    lbs_behind           = 1.9000 * 1.8577 = 3.5297
+    raw_figure           = 109.1005 - 3.5297 = 105.5708
+    weight_adj           = 2.9703
+    figure_after_weight  = 108.5410
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 108.5410
+    figure_calibrated    = 69.4567
+    figure_final         = 69.4567
+
+     7. BOOGIE
+    beaten_lengths       = 2.0000L
+    lbs_behind           = 2.0000 * 1.8577 = 3.7155
+    raw_figure           = 109.1005 - 3.7155 = 105.3850
+    weight_adj           = 7.3795
+    figure_after_weight  = 112.7645
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 112.7645
+    figure_calibrated    = 72.3033
+    figure_final         = 72.3033
+
+     8. I AM PARADOU
+    beaten_lengths       = 4.0000L
+    lbs_behind           = 4.0000 * 1.8577 = 7.4310
+    raw_figure           = 109.1005 - 7.4310 = 101.6695
+    weight_adj           = 4.0726
+    figure_after_weight  = 105.7421
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 105.7421
+    figure_calibrated    = 67.5702
+    figure_final         = 67.5702
+
+     9. SAINT AQUILIN
+    beaten_lengths       = 5.0000L
+    lbs_behind           = 5.0000 * 1.8577 = 9.2887
+    raw_figure           = 109.1005 - 9.2887 = 99.8118
+    weight_adj           = 5.1749
+    figure_after_weight  = 104.9867
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 104.9867
+    figure_calibrated    = 67.0610
+    figure_final         = 67.0610
+
+    10. KAPANI
+    beaten_lengths       = 6.5000L
+    lbs_behind           = 6.5000 * 1.8577 = 12.0753
+    raw_figure           = 109.1005 - 12.0753 = 97.0252
+    weight_adj           = -0.3367
+    figure_after_weight  = 96.6885
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 96.6885
+    figure_calibrated    = 61.4681
+    figure_final         = 61.4681
+
+    11. DREAM IN BROOKE
+    beaten_lengths       = 18.5000L
+    lbs_behind           = 18.5000 * 1.8577 = 34.3682
+    raw_figure           = 109.1005 - 34.3682 = 74.7323
+    weight_adj           = -1.4390
+    figure_after_weight  = 73.2933
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 73.2933
+    figure_calibrated    = 45.6997
+    figure_final         = 45.6997
+
+
+================================================================================
+RACE: VIL Race 3  (id=2026-12-07_VIL_3)
+  Distance: 1800m  Going: PSF STANDARD  Surface: All Weather  Class: 5
+  standard_time=111.7138s  going_allowance=0.000701 s/m  lpl=2.3877 lbs/L
+------------------------------------------------------------
+  WINNER: COGOLIN
+    finishingTime        = 113.7300s
+    corrected_time       = 113.7300 - (0.0007 * 1800) = 112.4674
+    deviation_seconds    = 112.4674 - 111.7138 = 0.7536
+    deviation_lengths    = 0.7536 / 0.2 = 3.7680
+    deviation_lbs        = 3.7680 * 2.3877 = 8.9970
+    raw_figure           = 100 - 8.9970 = 91.0030
+    weight_adj           = 2.9703
+    figure_after_weight  = 93.9733
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 93.9733
+    figure_calibrated    = 59.6380
+    figure_final         = 59.6380
+
+     2. MR RIEM
+    beaten_lengths       = 0.7500L
+    lbs_behind           = 0.7500 * 2.3877 = 1.7908
+    raw_figure           = 91.0030 - 1.7908 = 89.2122
+    weight_adj           = -8.0528
+    figure_after_weight  = 81.1594
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 81.1594
+    figure_calibrated    = 51.0014
+    figure_final         = 51.0014
+
+     3. MASINDHAL
+    beaten_lengths       = 1.0000L
+    lbs_behind           = 1.0000 * 2.3877 = 2.3877
+    raw_figure           = 91.0030 - 2.3877 = 88.6153
+    weight_adj           = -1.4390
+    figure_after_weight  = 87.1763
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 87.1763
+    figure_calibrated    = 55.0569
+    figure_final         = 55.0569
+
+     4. J'AURAIS DU
+    beaten_lengths       = 1.2500L
+    lbs_behind           = 1.2500 * 2.3877 = 2.9846
+    raw_figure           = 91.0030 - 2.9846 = 88.0184
+    weight_adj           = 5.1749
+    figure_after_weight  = 93.1933
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 93.1933
+    figure_calibrated    = 59.1123
+    figure_final         = 59.1123
+
+     5. ANTICIPATION ZERO
+    beaten_lengths       = 1.5000L
+    lbs_behind           = 1.5000 * 2.3877 = 3.5816
+    raw_figure           = 91.0030 - 3.5816 = 87.4214
+    weight_adj           = 5.1749
+    figure_after_weight  = 92.5963
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 92.5963
+    figure_calibrated    = 58.7099
+    figure_final         = 58.7099
+
+     6. CANET DE SALARS
+    beaten_lengths       = 1.6500L
+    lbs_behind           = 1.6500 * 2.3877 = 3.9397
+    raw_figure           = 91.0030 - 3.9397 = 87.0633
+    weight_adj           = 6.2772
+    figure_after_weight  = 93.3405
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 93.3405
+    figure_calibrated    = 59.2115
+    figure_final         = 59.2115
+
+     7. ZENBATI
+    beaten_lengths       = 1.7500L
+    lbs_behind           = 1.7500 * 2.3877 = 4.1785
+    raw_figure           = 91.0030 - 4.1785 = 86.8245
+    weight_adj           = 6.2772
+    figure_after_weight  = 93.1017
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 93.1017
+    figure_calibrated    = 59.0506
+    figure_final         = 59.0506
+
+     8. REDSIA FAL
+    beaten_lengths       = 3.2500L
+    lbs_behind           = 3.2500 * 2.3877 = 7.7601
+    raw_figure           = 91.0030 - 7.7601 = 83.2430
+    weight_adj           = 5.1749
+    figure_after_weight  = 88.4178
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 88.4178
+    figure_calibrated    = 55.8936
+    figure_final         = 55.8936
+
+     9. CANDY CHERIE
+    beaten_lengths       = 4.2500L
+    lbs_behind           = 4.2500 * 2.3877 = 10.1478
+    raw_figure           = 91.0030 - 10.1478 = 80.8552
+    weight_adj           = -1.4390
+    figure_after_weight  = 79.4163
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 79.4163
+    figure_calibrated    = 49.8266
+    figure_final         = 49.8266
+
+    10. THE CHARMER
+    beaten_lengths       = 5.5000L
+    lbs_behind           = 5.5000 * 2.3877 = 13.1324
+    raw_figure           = 91.0030 - 13.1324 = 77.8706
+    weight_adj           = -2.5413
+    figure_after_weight  = 75.3293
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 75.3293
+    figure_calibrated    = 47.0720
+    figure_final         = 47.0720
+
+    11. SPIRIT GREY
+    beaten_lengths       = 7.5000L
+    lbs_behind           = 7.5000 * 2.3877 = 17.9078
+    raw_figure           = 91.0030 - 17.9078 = 73.0952
+    weight_adj           = -1.4390
+    figure_after_weight  = 71.6562
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 71.6562
+    figure_calibrated    = 44.5963
+    figure_final         = 44.5963
+
+    12. BUISSON ROND
+    beaten_lengths       = 13.5000L
+    lbs_behind           = 13.5000 * 2.3877 = 32.2341
+    raw_figure           = 91.0030 - 32.2341 = 58.7689
+    weight_adj           = -3.6436
+    figure_after_weight  = 55.1253
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 55.1253
+    figure_calibrated    = 33.4545
+    figure_final         = 33.4545
+
+
+================================================================================
+RACE: VIL Race 4  (id=2026-12-07_VIL_4)
+  Distance: 1800m  Going: PSF STANDARD  Surface: All Weather  Class: 6
+  standard_time=111.7138s  going_allowance=0.000701 s/m  lpl=2.4019 lbs/L
+------------------------------------------------------------
+  WINNER: ILLOIS
+    finishingTime        = 113.0600s
+    corrected_time       = 113.0600 - (0.0007 * 1800) = 111.7974
+    deviation_seconds    = 111.7974 - 111.7138 = 0.0836
+    deviation_lengths    = 0.0836 / 0.2 = 0.4180
+    deviation_lbs        = 0.4180 * 2.4019 = 1.0041
+    raw_figure           = 100 - 1.0041 = 98.9959
+    weight_adj           = -6.9505
+    figure_after_weight  = 92.0454
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 92.0454
+    figure_calibrated    = 58.3386
+    figure_final         = 58.3386
+
+     2. BIG ENERGY
+    beaten_lengths       = 0.2500L
+    lbs_behind           = 0.2500 * 2.4019 = 0.6005
+    raw_figure           = 98.9959 - 0.6005 = 98.3955
+    weight_adj           = 2.9703
+    figure_after_weight  = 101.3657
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 101.3657
+    figure_calibrated    = 64.6205
+    figure_final         = 64.6205
+
+     3. TEPITO
+    beaten_lengths       = 0.5000L
+    lbs_behind           = 0.5000 * 2.4019 = 1.2009
+    raw_figure           = 98.9959 - 1.2009 = 97.7950
+    weight_adj           = -6.9505
+    figure_after_weight  = 90.8445
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 90.8445
+    figure_calibrated    = 57.5292
+    figure_final         = 57.5292
+
+     4. TIME TO GALI
+    beaten_lengths       = 2.0000L
+    lbs_behind           = 2.0000 * 2.4019 = 4.8037
+    raw_figure           = 98.9959 - 4.8037 = 94.1922
+    weight_adj           = -1.4390
+    figure_after_weight  = 92.7532
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 92.7532
+    figure_calibrated    = 58.8157
+    figure_final         = 58.8157
+
+     5. BERINGIA
+    beaten_lengths       = 2.7500L
+    lbs_behind           = 2.7500 * 2.4019 = 6.6051
+    raw_figure           = 98.9959 - 6.6051 = 92.3908
+    weight_adj           = -4.7459
+    figure_after_weight  = 87.6449
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 87.6449
+    figure_calibrated    = 55.3727
+    figure_final         = 55.3727
+
+     6. GALIMIX
+    beaten_lengths       = 4.2500L
+    lbs_behind           = 4.2500 * 2.4019 = 10.2079
+    raw_figure           = 98.9959 - 10.2079 = 88.7880
+    weight_adj           = 6.2772
+    figure_after_weight  = 95.0652
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 95.0652
+    figure_calibrated    = 60.3740
+    figure_final         = 60.3740
+
+     7. MIEUX QUE PAPA
+    beaten_lengths       = 4.3000L
+    lbs_behind           = 4.3000 * 2.4019 = 10.3280
+    raw_figure           = 98.9959 - 10.3280 = 88.6679
+    weight_adj           = -6.9505
+    figure_after_weight  = 81.7174
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 81.7174
+    figure_calibrated    = 51.3775
+    figure_final         = 51.3775
+
+     8. BELLO LEO
+    beaten_lengths       = 5.3000L
+    lbs_behind           = 5.3000 * 2.4019 = 12.7299
+    raw_figure           = 98.9959 - 12.7299 = 86.2661
+    weight_adj           = 5.1749
+    figure_after_weight  = 91.4410
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 91.4410
+    figure_calibrated    = 57.9312
+    figure_final         = 57.9312
+
+     9. GRACEHILL
+    beaten_lengths       = 5.5500L
+    lbs_behind           = 5.5500 * 2.4019 = 13.3303
+    raw_figure           = 98.9959 - 13.3303 = 85.6656
+    weight_adj           = -6.9505
+    figure_after_weight  = 78.7151
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 78.7151
+    figure_calibrated    = 49.3540
+    figure_final         = 49.3540
+
+    10. MAPLE GIRL
+    beaten_lengths       = 6.5500L
+    lbs_behind           = 6.5500 * 2.4019 = 15.7322
+    raw_figure           = 98.9959 - 15.7322 = 83.2637
+    weight_adj           = 5.1749
+    figure_after_weight  = 88.4386
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 88.4386
+    figure_calibrated    = 55.9076
+    figure_final         = 55.9076
+
+    11. PAS DE VELOURS
+    beaten_lengths       = 7.5500L
+    lbs_behind           = 7.5500 * 2.4019 = 18.1341
+    raw_figure           = 98.9959 - 18.1341 = 80.8619
+    weight_adj           = -4.7459
+    figure_after_weight  = 76.1160
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 76.1160
+    figure_calibrated    = 47.6022
+    figure_final         = 47.6022
+
+    12. TICKLISH
+    beaten_lengths       = 19.5500L
+    bl_attenuated        = 19.2105L  (threshold exceeded)
+    lbs_behind           = 19.2105 * 2.4019 = 46.1411
+    raw_figure           = 98.9959 - 46.1411 = 52.8549
+    weight_adj           = -6.9505
+    figure_after_weight  = 45.9043
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 45.9043
+    figure_calibrated    = 27.2395
+    figure_final         = 27.2395
+
+
+================================================================================
+RACE: VIL Race 5  (id=2026-12-07_VIL_5)
+  Distance: 3200m  Going: PSF STANDARD  Surface: All Weather  Class: 6
+  standard_time=212.4301s  going_allowance=0.000701 s/m  lpl=1.3264 lbs/L
+------------------------------------------------------------
+  WINNER: DSCHINGIS HEIGHTS
+    finishingTime        = 217.4700s
+    corrected_time       = 217.4700 - (0.0007 * 3200) = 215.2253
+    deviation_seconds    = 215.2253 - 212.4301 = 2.7952
+    deviation_lengths    = 2.7952 / 0.2 = 13.9759
+    deviation_lbs        = 13.9759 * 1.3264 = 18.5373
+    raw_figure           = 100 - 18.5373 = 81.4627
+    weight_adj           = -2.5413
+    figure_after_weight  = 78.9214
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 78.9214
+    figure_calibrated    = 49.4930
+    figure_final         = 49.4930
+
+     2. BONNY WAY
+    beaten_lengths       = 0.2500L
+    lbs_behind           = 0.2500 * 1.3264 = 0.3316
+    raw_figure           = 81.4627 - 0.3316 = 81.1311
+    weight_adj           = 0.7656
+    figure_after_weight  = 81.8968
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 81.8968
+    figure_calibrated    = 51.4984
+    figure_final         = 51.4984
+
+     3. VOILA POURQUOI
+    beaten_lengths       = 3.2500L
+    lbs_behind           = 3.2500 * 1.3264 = 4.3107
+    raw_figure           = 81.4627 - 4.3107 = 77.1520
+    weight_adj           = -0.3367
+    figure_after_weight  = 76.8153
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 76.8153
+    figure_calibrated    = 48.0735
+    figure_final         = 48.0735
+
+     4. JOEY UP
+    beaten_lengths       = 3.2800L
+    lbs_behind           = 3.2800 * 1.3264 = 4.3505
+    raw_figure           = 81.4627 - 4.3505 = 77.1122
+    weight_adj           = -2.5413
+    figure_after_weight  = 74.5709
+    wfa_adj              = 0.0000
+    figure_after_wfa     = 74.5709
+    figure_calibrated    = 46.5608
+    figure_final         = 46.5608
+
+     5. ALYAQUT
+    beaten_lengths       = N/AL
+    lbs_behind           = N/A * 1.3264 = 0.0000
+    raw_figure           = 81.4627 - 0.0000 = N/A
+    weight_adj           = -5.8482
+    figure_after_weight  = N/A
+    wfa_adj              = 0.0000
+    figure_after_wfa     = N/A
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+     6. GWO KA
+    beaten_lengths       = N/AL
+    lbs_behind           = N/A * 1.3264 = 0.0000
+    raw_figure           = 81.4627 - 0.0000 = N/A
+    weight_adj           = 4.0726
+    figure_after_weight  = N/A
+    wfa_adj              = 0.0000
+    figure_after_wfa     = N/A
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+     7. LADY MANA
+    beaten_lengths       = N/AL
+    lbs_behind           = N/A * 1.3264 = 0.0000
+    raw_figure           = 81.4627 - 0.0000 = N/A
+    weight_adj           = 0.7656
+    figure_after_weight  = N/A
+    wfa_adj              = 0.0000
+    figure_after_wfa     = N/A
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+     8. JUPITER DES ROCS
+    beaten_lengths       = N/AL
+    lbs_behind           = N/A * 1.3264 = 0.0000
+    raw_figure           = 81.4627 - 0.0000 = N/A
+    weight_adj           = -2.5413
+    figure_after_weight  = N/A
+    wfa_adj              = 0.0000
+    figure_after_wfa     = N/A
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+     9. REGINA LILLIE
+    beaten_lengths       = N/AL
+    lbs_behind           = N/A * 1.3264 = 0.0000
+    raw_figure           = 81.4627 - 0.0000 = N/A
+    weight_adj           = -5.8482
+    figure_after_weight  = N/A
+    wfa_adj              = 0.0000
+    figure_after_wfa     = N/A
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+
+================================================================================
+RACE: VIL Race 6  (id=2026-12-07_VIL_6)
+  Distance: 1800m  Going: PSF STANDARD  Surface: All Weather  Class: 6
+  standard_time=111.7138s  going_allowance=0.000701 s/m  lpl=2.4008 lbs/L
+------------------------------------------------------------
+  WINNER: BINOTTO
+    finishingTime        = 113.1100s
+    corrected_time       = 113.1100 - (0.0007 * 1800) = 111.8474
+    deviation_seconds    = 111.8474 - 111.7138 = 0.1336
+    deviation_lengths    = 0.1336 / 0.2 = 0.6680
+    deviation_lbs        = 0.6680 * 2.4008 = 1.6038
+    raw_figure           = 100 - 1.6038 = 98.3962
+    weight_adj           = 1.8680
+    figure_after_weight  = 100.2641
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 112.2641
+    figure_calibrated    = 71.9660
+    figure_final         = 71.9660
+
+     2. MINX
+    beaten_lengths       = 0.5000L
+    lbs_behind           = 0.5000 * 2.4008 = 1.2004
+    raw_figure           = 98.3962 - 1.2004 = 97.1958
+    weight_adj           = -1.4390
+    figure_after_weight  = 95.7568
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 107.7568
+    figure_calibrated    = 68.9281
+    figure_final         = 68.9281
+
+     3. REGAL CHOP
+    beaten_lengths       = 0.7500L
+    lbs_behind           = 0.7500 * 2.4008 = 1.8006
+    raw_figure           = 98.3962 - 1.8006 = 96.5956
+    weight_adj           = 1.8680
+    figure_after_weight  = 98.4635
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 110.4635
+    figure_calibrated    = 70.7524
+    figure_final         = 70.7524
+
+     4. PAJERO
+    beaten_lengths       = 2.2500L
+    lbs_behind           = 2.2500 * 2.4008 = 5.4018
+    raw_figure           = 98.3962 - 5.4018 = 92.9944
+    weight_adj           = -2.5413
+    figure_after_weight  = 90.4531
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 102.4531
+    figure_calibrated    = 65.3534
+    figure_final         = 65.3534
+
+     5. MAKA DES GRANGES
+    beaten_lengths       = 3.0000L
+    lbs_behind           = 3.0000 * 2.4008 = 7.2024
+    raw_figure           = 98.3962 - 7.2024 = 91.1938
+    weight_adj           = -2.5413
+    figure_after_weight  = 88.6525
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 100.6525
+    figure_calibrated    = 64.1398
+    figure_final         = 64.1398
+
+     6. AMORE BELLA
+    beaten_lengths       = 5.0000L
+    lbs_behind           = 5.0000 * 2.4008 = 12.0040
+    raw_figure           = 98.3962 - 12.0040 = 86.3922
+    weight_adj           = -5.8482
+    figure_after_weight  = 80.5440
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 92.5440
+    figure_calibrated    = 58.6746
+    figure_final         = 58.6746
+
+     7. CERERE
+    beaten_lengths       = 6.5000L
+    lbs_behind           = 6.5000 * 2.4008 = 15.6052
+    raw_figure           = 98.3962 - 15.6052 = 82.7910
+    weight_adj           = -1.4390
+    figure_after_weight  = 81.3520
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 93.3520
+    figure_calibrated    = 59.2193
+    figure_final         = 59.2193
+
+     8. YOU GOT GLORY
+    beaten_lengths       = 11.0000L
+    lbs_behind           = 11.0000 * 2.4008 = 26.4088
+    raw_figure           = 98.3962 - 26.4088 = 71.9874
+    weight_adj           = 1.8680
+    figure_after_weight  = 73.8553
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 85.8553
+    figure_calibrated    = 54.1665
+    figure_final         = 54.1665
+
+     9. CHOUPY TREZY
+    beaten_lengths       = 31.0000L
+    bl_attenuated        = 24.9355L  (threshold exceeded)
+    lbs_behind           = 24.9355 * 2.4008 = 59.8653
+    raw_figure           = 98.3962 - 59.8653 = 38.5309
+    weight_adj           = -0.3367
+    figure_after_weight  = 38.1943
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 50.1943
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+    10. EMPEREURDAVIGNON
+    beaten_lengths       = 41.0000L
+    bl_attenuated        = 29.9355L  (threshold exceeded)
+    lbs_behind           = 29.9355 * 2.4008 = 71.8693
+    raw_figure           = 98.3962 - 71.8693 = 26.5269
+    weight_adj           = 1.8680
+    figure_after_weight  = 28.3949
+    wfa_adj              = 12.0000
+    figure_after_wfa     = 40.3949
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
+
+================================================================================
+RACE: VIL Race 7  (id=2026-12-07_VIL_7)
+  Distance: 1800m  Going: PSF STANDARD  Surface: All Weather  Class: 5
+  standard_time=111.7138s  going_allowance=0.000701 s/m  lpl=2.4175 lbs/L
+------------------------------------------------------------
+  WINNER: NONNABELLA
+    finishingTime        = 112.3300s
+    corrected_time       = 112.3300 - (0.0007 * 1800) = 111.0674
+    deviation_seconds    = 111.0674 - 111.7138 = -0.6464
+    deviation_lengths    = -0.6464 / 0.2 = -3.2320
+    deviation_lbs        = -3.2320 * 2.4175 = -7.8132
+    raw_figure           = 100 - -7.8132 = 102.2814
+    weight_adj           = -1.4390
+    figure_after_weight  = 100.8425
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 102.7902
+    figure_calibrated    = 65.5806
+    figure_final         = 65.5806
+
+     2. NINA'S VICTORIA
+    beaten_lengths       = 1.0000L
+    lbs_behind           = 1.0000 * 2.4175 = 2.4175
+    raw_figure           = 102.2814 - 2.4175 = 99.8640
+    weight_adj           = -1.4390
+    figure_after_weight  = 98.4250
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 100.3728
+    figure_calibrated    = 63.9512
+    figure_final         = 63.9512
+
+     3. SHANVICTUS
+    beaten_lengths       = 3.5000L
+    lbs_behind           = 3.5000 * 2.4175 = 8.4611
+    raw_figure           = 102.2814 - 8.4611 = 93.8203
+    weight_adj           = 1.8680
+    figure_after_weight  = 95.6883
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 97.6360
+    figure_calibrated    = 62.1067
+    figure_final         = 62.1067
+
+     4. LATE NIGHT
+    beaten_lengths       = 3.7500L
+    lbs_behind           = 3.7500 * 2.4175 = 9.0655
+    raw_figure           = 102.2814 - 9.0655 = 93.2159
+    weight_adj           = -1.4390
+    figure_after_weight  = 91.7770
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 93.7247
+    figure_calibrated    = 59.4705
+    figure_final         = 59.4705
+
+     5. ZENATA
+    beaten_lengths       = 4.2500L
+    lbs_behind           = 4.2500 * 2.4175 = 10.2743
+    raw_figure           = 102.2814 - 10.2743 = 92.0072
+    weight_adj           = -1.4390
+    figure_after_weight  = 90.5682
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 92.5160
+    figure_calibrated    = 58.6558
+    figure_final         = 58.6558
+
+     6. PRINCESS ALICE
+    beaten_lengths       = 10.2500L
+    lbs_behind           = 10.2500 * 2.4175 = 24.7791
+    raw_figure           = 102.2814 - 24.7791 = 77.5024
+    weight_adj           = -1.4390
+    figure_after_weight  = 76.0634
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 78.0111
+    figure_calibrated    = 48.8795
+    figure_final         = 48.8795
+
+     7. GAITA
+    beaten_lengths       = 18.2500L
+    lbs_behind           = 18.2500 * 2.4175 = 44.1188
+    raw_figure           = 102.2814 - 44.1188 = 58.1626
+    weight_adj           = -1.4390
+    figure_after_weight  = 56.7236
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 58.6714
+    figure_calibrated    = 35.8445
+    figure_final         = 35.8445
+
+     8. CROHNE
+    beaten_lengths       = 26.2500L
+    bl_attenuated        = 22.5605L  (threshold exceeded)
+    lbs_behind           = 22.5605 * 2.4175 = 54.5395
+    raw_figure           = 102.2814 - 54.5395 = 47.7420
+    weight_adj           = -1.4390
+    figure_after_weight  = 46.3030
+    wfa_adj              = 1.9477
+    figure_after_wfa     = 48.2508
+    figure_calibrated    = N/A
+    figure_final         = N/A
+
